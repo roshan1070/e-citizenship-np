@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* One knob for "how big is the UI": everything in Tailwind is rem-based, so
+   raising the root size scales text, buttons, spacing and tables together
+   while the layout stays exactly as simple as before (16px → 18px). */
+html {
+  font-size: 18px;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased;
+}
+
+@layer components {
+  .input {
+    @apply mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base
+      placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100;
+  }
+  .label {
+    @apply block text-sm font-medium text-slate-700;
+  }
+  .card {
+    @apply rounded-xl border border-slate-200 bg-white;
+  }
+  .section-title {
+    @apply mb-2.5 text-sm font-semibold uppercase tracking-wide text-slate-500;
+  }
+}
